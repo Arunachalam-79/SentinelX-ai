@@ -1,0 +1,10 @@
+services:
+  sentinelx:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      APP_ENV: development
+      DEMO_MODE: "true"
+    volumes: ["sentinelx-data:/data"]
+volumes:
+  sentinelx-data:

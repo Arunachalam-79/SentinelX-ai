@@ -1,0 +1,9 @@
+# Detection rule -> MITRE ATT&CK mapping. Only real technique IDs are listed.
+# Where no direct technique exists the field is intentionally null rather than invented.
+BRUTE_FORCE_001:       { tactic: Credential Access,  technique: T1110,  name: Brute Force }
+IMPOSSIBLE_TRAVEL_001: { tactic: Initial Access,     technique: T1078,  name: Valid Accounts }
+NEW_DEVICE_001:        { tactic: Initial Access,     technique: T1078,  name: Valid Accounts }
+PRIV_ESC_001:          { tactic: Privilege Escalation, technique: T1098, name: Account Manipulation }
+API_ANOMALY_001:       { tactic: Discovery,          technique: T1526,  name: Cloud Service Discovery }
+DATA_TRANSFER_001:     { tactic: Exfiltration,       technique: T1567,  name: Exfiltration Over Web Service }
+AGENT_VIOLATION_001:   { tactic: Policy violation,   technique: null,   name: "No direct ATT&CK mapping (AI agent allow-list breach)" }

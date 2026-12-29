@@ -1,0 +1,54 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 8 11 18; --sidebar: 12 16 24; --surface: 17 23 34; --elevated: 21 28 40; --hover: 25 34 49;
+  --border: 32 41 56; --border-strong: 43 55 74;
+  --text: 241 245 249; --text-2: 148 163 184; --text-3: 100 116 139;
+  --primary: 56 189 248; --primary-dark: 2 132 199; --secondary: 99 102 241;
+  --success: 34 197 94; --warning: 245 158 11; --danger: 239 68 68; --orange: 251 146 60;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: rgb(var(--bg)); color: rgb(var(--text)); font-family: "Inter Variable", Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+code, .mono { font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; }
+::selection { background: rgb(var(--primary) / .3); }
+:focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; border-radius: 6px; }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--border-strong)) transparent; }
+
+/* Ambient backdrop: restrained, one cool light source */
+.app-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(900px 500px at 78% -10%, rgb(var(--primary) / .07), transparent 60%),
+  radial-gradient(700px 420px at 4% 108%, rgb(var(--secondary) / .08), transparent 60%), rgb(var(--bg)); }
+.app-backdrop::after { content: ""; position: absolute; inset: 0; opacity: .5; background-image: linear-gradient(rgb(var(--border) / .35) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--border) / .35) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%); }
+
+@layer components {
+  .card { @apply relative rounded-card border border-line bg-surface shadow-card; }
+  .card-spot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--primary) / .09), transparent 70%); }
+  .card-spot:hover::before { opacity: 1; }
+  .card-pad { @apply p-4 md:p-5; }
+  .h-page { @apply text-[26px] md:text-[30px] font-semibold tracking-tight leading-tight; }
+  .h-section { @apply text-[15px] font-semibold text-ink; }
+  .label { @apply text-[11px] font-medium uppercase tracking-[.08em] text-mute; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border px-3.5 h-9 text-[13px] font-medium transition-colors disabled:opacity-45 disabled:pointer-events-none select-none whitespace-nowrap; }
+  .btn-primary { @apply btn border-primary/60 bg-primary text-bg hover:bg-primary/90; }
+  .btn-secondary { @apply btn border-line-strong bg-elevated text-ink hover:bg-hover; }
+  .btn-ghost { @apply btn border-transparent text-dim hover:bg-hover hover:text-ink; }
+  .btn-danger { @apply btn border-danger/50 bg-danger/15 text-danger hover:bg-danger/25; }
+  .btn-ai { @apply btn border-ai/60 bg-ai text-white hover:bg-ai/90; }
+  .input { @apply h-9 w-full rounded-lg border border-line-strong bg-bg/60 px-3 text-[13px] text-ink placeholder:text-mute transition-colors hover:border-mute focus:border-primary focus:outline-none; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-md border border-line px-2 py-0.5 text-[11px] font-medium text-dim; }
+  .th { @apply px-3 py-2.5 text-left text-[11px] font-medium uppercase tracking-[.07em] text-mute whitespace-nowrap; }
+  .td { @apply px-3 py-2.5 align-middle; }
+}
+.skeleton { position: relative; overflow: hidden; background: rgb(var(--elevated)); border-radius: 8px; }
+.skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .05), transparent); animation: sweep 1.6s ease-in-out infinite; }
+.glow-crit { box-shadow: 0 0 0 1px rgb(var(--danger) / .4), 0 0 24px -6px rgb(var(--danger) / .5); }
+.ai-surface { background: linear-gradient(160deg, rgb(var(--secondary) / .14), rgb(var(--surface)) 55%); border-color: rgb(var(--secondary) / .35); }
+.ai-text { background: linear-gradient(90deg, rgb(var(--primary)), rgb(var(--secondary))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
